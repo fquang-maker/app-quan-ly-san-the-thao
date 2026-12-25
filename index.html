@@ -7,105 +7,127 @@
 <title>Quản lý sân thể thao — ĐH Kinh tế Huế (Demo)</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--mgr:#0b7a6e;--mgr2:#095f55;--guest:#6d4fc2;--guest2:#553aa0;--ink:#1c2430;--mut:#68738a;--line:#e3e8f2;--bg:#eef1f7;--ok:#0b7a6e;--warn:#d9820b;--bad:#d64545}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:#fff;position:relative;box-shadow:0 0 24px rgba(20,30,60,.12);display:flex;flex-direction:column}
-header{padding:14px 16px 10px;color:#fff;background:linear-gradient(135deg,var(--mgr),var(--mgr2))}
+:root{--mgr:#00796b;--mgr2:#00594f;--guest:#5e35b1;--guest2:#4527a0;--ink:#14202e;--mut:#54657a;--line:#d7e0ec;--bg:#e9eef5;--ok:#00796b;--warn:#e65100;--bad:#c62828}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+.phone{max-width:460px;margin:0 auto;min-height:100dvh;background:#fff;position:relative;box-shadow:0 0 24px rgba(20,30,60,.14);display:flex;flex-direction:column}
+header{padding:16px 18px 12px;color:#fff;background:linear-gradient(135deg,var(--mgr),var(--mgr2))}
 body.guest header{background:linear-gradient(135deg,var(--guest),var(--guest2))}
-header h1{font-size:19px;margin:0;line-height:1.3}
-header p{margin:3px 0 0;font-size:12.5px;opacity:.92}
-.demo{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:99px;margin-top:7px}
-main{flex:1;padding:12px 14px 92px;overflow-x:hidden}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header p{margin:4px 0 0;font-size:16px;opacity:.95}
+.demo{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:800;font-size:14px;padding:3px 10px;border-radius:99px;margin-top:8px}
+main{flex:1;padding:14px 14px 110px;overflow-x:hidden}
 .hidden{display:none!important}
-.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
-.rolebtn{width:100%;text-align:left;border:0;border-radius:16px;padding:18px;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-bottom:12px}
-.rolebtn small{display:block;font-weight:400;font-size:13px;opacity:.93;margin-top:4px;line-height:1.45}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:#fff}
+.rolebtn{width:100%;text-align:left;border:0;border-radius:18px;padding:22px 20px;color:#fff;font-size:22px;font-weight:800;cursor:pointer;margin-bottom:14px;line-height:1.3}
+.rolebtn small{display:block;font-weight:500;font-size:16px;opacity:.95;margin-top:6px;line-height:1.45}
 .rolebtn.mgr{background:linear-gradient(135deg,var(--mgr),var(--mgr2))}
 .rolebtn.gst{background:linear-gradient(135deg,var(--guest),var(--guest2))}
-h2{font-size:16px;margin:4px 0 10px}
-label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
-input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+h2{font-size:22px;margin:6px 0 12px}
+h3{font-size:19px;margin:18px 0 10px}
+label{font-size:16px;font-weight:700;color:var(--mut);display:block;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;font-size:18px;background:#fff;color:var(--ink);min-height:56px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;cursor:pointer}
-.chip.on{background:var(--mgr);border-color:var(--mgr);color:#fff}
-body.guest .chip.on{background:var(--guest);border-color:var(--guest)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:6px 0 10px}
-.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
-.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table.grid{border-collapse:collapse;width:100%;min-width:340px;font-size:12px}
-table.grid th,table.grid td{border:1px solid var(--line);padding:0;text-align:center}
-table.grid th{background:#f4f6fb;padding:7px 4px;font-size:12.5px}
-table.grid td.hour{width:52px;color:var(--mut);font-weight:600;padding:6px 2px;background:#fafbfe}
-td.slot{height:34px;cursor:pointer;font-size:11px;font-weight:600;padding:2px}
-td.slot.free{background:#e9f7f2;color:#0b7a6e}
-td.slot.booked{background:#ffe3e3;color:#a52b2b;cursor:default}
-td.slot.clb{background:#fff1cf;color:#8a5a00;cursor:default}
-td.slot.pending{background:#e7e1fb;color:#553aa0;cursor:default}
-td.slot.past{background:#f1f3f8;color:#aab3c5;cursor:default}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:var(--mgr);cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.chip{flex:0 0 auto;border:2.5px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;font-weight:600;color:var(--mut);margin:8px 0 12px}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:5px;border:1.5px solid var(--line)}
+.gridwrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px}
+table.grid{border-collapse:collapse;width:100%;min-width:360px;font-size:15px}
+table.grid th,table.grid td{border:1.5px solid var(--line);padding:0;text-align:center}
+table.grid th{background:#eef3fa;padding:10px 4px;font-size:16px}
+table.grid td.hour{width:58px;color:var(--mut);font-weight:800;padding:8px 2px;background:#fafbfe;font-size:15px}
+td.slot{height:50px;cursor:pointer;font-size:14px;font-weight:800;padding:3px;line-height:1.2}
+td.slot.free{background:#d9f2e4;color:#00695c}
+td.slot.booked{background:#ffcdd2;color:#8e1414;cursor:default}
+td.slot.clb{background:#ffe082;color:#6d4c00;cursor:default}
+td.slot.pending{background:#d1c4e9;color:#4527a0;cursor:default}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;font-size:19px;font-weight:800;color:#fff;background:var(--mgr);cursor:pointer;margin-top:14px;text-align:center;text-decoration:none;min-height:60px}
 body.guest .btn{background:var(--guest)}
-.btn.alt{background:#eef1f7;color:var(--ink)}
-.btn.small{display:inline-block;width:auto;padding:8px 13px;font-size:13.5px;margin:6px 6px 0 0;border-radius:9px}
+.btn.alt{background:#e8eef6;color:var(--ink)}
+.btn.small{display:inline-block;width:auto;padding:12px 16px;font-size:16px;margin:8px 8px 0 0;border-radius:11px;min-height:50px}
 .btn.danger{background:var(--bad)} .btn.warnb{background:var(--warn)}
-.item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
-.item b{font-size:15px}.item .sub{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.5}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
-.tag.paid{background:#dff3ec;color:#0b7a6e}.tag.unpaid{background:#ffe9d2;color:#9a5a00}
-.tag.wait{background:#e7e1fb;color:#553aa0}.tag.clbtag{background:#fff1cf;color:#8a5a00}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat .n{font-size:19px;font-weight:800}.stat .t{font-size:12.5px;color:var(--mut);margin-top:2px}
-table.price{width:100%;border-collapse:collapse;font-size:14px}
-table.price th,table.price td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left}
+.item{border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px}
+.item b{font-size:18px}.item .sub{font-size:16px;color:var(--mut);margin-top:4px;line-height:1.55}
+.tag{display:inline-block;font-size:13.5px;font-weight:800;padding:3px 10px;border-radius:99px;margin-left:7px;vertical-align:2px}
+.tag.paid{background:#c8ecd9;color:#00594f}.tag.unpaid{background:#ffe0b2;color:#8d4e00}
+.tag.wait{background:#d1c4e9;color:#4527a0}.tag.clbtag{background:#ffe082;color:#6d4c00}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:2px solid var(--line);border-radius:14px;padding:14px}
+.stat .n{font-size:23px;font-weight:900}.stat .t{font-size:15px;color:var(--mut);margin-top:3px;line-height:1.4}
+.stat.wide{grid-column:1/-1;background:#e6f4f1;border-color:#9fd8cb}
+table.price{width:100%;border-collapse:collapse;font-size:17px}
+table.price th,table.price td{border-bottom:1.5px solid var(--line);padding:11px 4px;text-align:left}
 table.price td:last-child,table.price th:last-child{text-align:right}
-.money{font-weight:700;white-space:nowrap}
-nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20}
-nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 11px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}
-nav.tabs button .ic{display:block;font-size:19px;margin-bottom:2px}
+.money{font-weight:800;white-space:nowrap}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:#fff;border-top:2px solid var(--line);display:flex;z-index:20}
+nav.tabs button{flex:1;border:0;background:none;padding:10px 1px 12px;font-size:13.5px;font-weight:700;color:var(--mut);cursor:pointer;min-height:68px}
+nav.tabs button .ic{display:block;font-size:24px;margin-bottom:2px}
 nav.tabs button.on{color:var(--mgr)}
 body.guest nav.tabs button.on{color:var(--guest)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;z-index:50;max-width:88vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#14202e;color:#fff;padding:14px 18px;border-radius:13px;font-size:16.5px;font-weight:600;z-index:60;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .modal{position:fixed;inset:0;background:rgba(15,20,35,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:430px;max-height:92dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px 26px}
+.sheet{background:#fff;width:100%;max-width:460px;max-height:94dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 16px 30px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.totalbox{background:#f4f6fb;border-radius:11px;padding:11px 12px;margin-top:12px;font-size:14px;line-height:1.6}
-.totalbox .big{font-size:19px;font-weight:800}
-.switchrole{font-size:12.5px;color:#fff;background:rgba(255,255,255,.22);border:0;border-radius:99px;padding:5px 11px;cursor:pointer;font-weight:600;float:right;margin-top:2px}
-.empty{color:var(--mut);text-align:center;padding:20px 8px;font-size:14px}
-.note{font-size:12.5px;color:var(--mut);line-height:1.55}
+.totalbox{background:#eef3fa;border-radius:13px;padding:14px;margin-top:14px;font-size:17px;line-height:1.65}
+.totalbox .big{font-size:24px;font-weight:900}
+.switchrole{font-size:15px;color:#fff;background:rgba(255,255,255,.25);border:0;border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:700;float:right;margin-top:2px;min-height:42px}
+.empty{color:var(--mut);text-align:center;padding:24px 8px;font-size:17px}
+.note{font-size:15px;color:var(--mut);line-height:1.6}
+.guardbtn{width:100%;text-align:left;border:2.5px solid var(--line);background:#fff;border-radius:15px;padding:16px 18px;font-size:20px;font-weight:800;cursor:pointer;margin-bottom:11px;min-height:68px;color:var(--ink)}
+.guardbtn small{display:block;font-size:15px;font-weight:600;color:var(--mut);margin-top:3px}
+.guardbtn.on{border-color:var(--mgr);background:#e6f4f1}
+.period{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.period button{border:2.5px solid var(--line);background:#fff;border-radius:13px;padding:14px 2px;font-size:17px;font-weight:800;cursor:pointer;min-height:58px;color:var(--ink)}
+.period button.on{background:var(--mgr);border-color:var(--mgr);color:#fff}
+#qrbox{display:flex;justify-content:center;padding:10px 0}
+#qrbox img,#qrbox canvas{width:230px!important;height:230px!important}
+.linkbox{word-break:break-all;background:#eef3fa;border-radius:11px;padding:12px;font-size:15.5px;font-weight:700;text-align:center}
+.callbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:2.5px solid var(--line);background:#fff;border-radius:15px;padding:16px 18px;font-size:19px;font-weight:800;cursor:pointer;margin-bottom:11px;min-height:66px;color:var(--ink);text-align:left;text-decoration:none}
+.callbtn small{display:block;font-size:14.5px;font-weight:600;color:var(--mut);margin-top:2px}
 </style>
 </head>
 <body>
 <div class="phone">
 <header>
   <button class="switchrole hidden" id="switchRole" onclick="showRoles()">Đổi vai trò</button>
-  <h1>🏟️ Khu Thể thao — ĐH Kinh tế Huế</h1>
+  <h1>🏟️ Khu Thể thao<br>ĐH Kinh tế Huế</h1>
   <p id="roleLine">Quản lý sân tập thể thao</p>
   <span class="demo">BẢN DEMO — DỮ LIỆU MẪU</span>
 </header>
 <main>
   <!-- Chọn vai trò -->
   <section id="view-role">
-    <h2 style="margin-top:8px">Bạn vào với vai trò nào?</h2>
-    <button class="rolebtn mgr" onclick="enter('mgr')">🛡️ Quản lý (phòng bảo vệ)
-      <small>Xem lịch sân, đặt sân, duyệt yêu cầu, thu tiền, báo cáo, CLB cố định</small></button>
+    <h2 style="margin-top:10px">Bạn vào với vai trò nào?</h2>
+    <button class="rolebtn mgr" onclick="enter('mgr')">🛡️ Tổ bảo vệ (quản lý)
+      <small>Chọn anh trực ca, xem lịch sân, duyệt đặt sân, thu tiền, tổng kết ca/ngày/tuần/tháng</small></button>
     <button class="rolebtn gst" onclick="enter('guest')">🎾 Khách đặt sân
-      <small>Xem lịch trống, gửi yêu cầu đặt sân, xem bảng giá, gọi phòng bảo vệ</small></button>
-    <div class="card note">Bản demo dùng dữ liệu mẫu dựa trên bảng giá thật của Khu Thể thao (áp dụng từ 02/10/2026). Thay đổi chỉ lưu trên máy này. Bản thật cần máy chủ để nhiều người cùng xem một lịch.</div>
+      <small>Không cần cài app: xem sân trống, đăng ký đặt sân, hoặc alo các anh bảo vệ</small></button>
+    <div class="card note">Bản demo dùng dữ liệu mẫu dựa trên bảng giá thật của Khu Thể thao (áp dụng từ 02/10/2026). Thay đổi chỉ lưu trên máy này. Bản thật: tổ bảo vệ đăng nhập Google <b>@hce.edu.vn</b>, dữ liệu đồng bộ máy chủ để mọi người cùng xem một lịch.</div>
+  </section>
+
+  <!-- Chọn anh trực ca -->
+  <section id="view-guard" class="hidden">
+    <h2>🛡️ Ai đang trực ca?</h2>
+    <p class="note" style="margin-top:0">Chọn tên anh đang trực. Tiền thu trong ca sẽ ghi nhận cho anh đó. Email dưới đây là <b>mẫu</b> — bản thật đăng nhập Google @hce.edu.vn.</p>
+    <div id="guardList"></div>
+    <button class="btn" id="guardGo" onclick="confirmGuard()">Vào quản lý sân ➜</button>
   </section>
 
   <!-- Lịch sân -->
   <section id="view-schedule" class="hidden">
-    <label>Ngày</label>
+    <div id="guestHero" class="hidden">
+      <button class="btn" style="font-size:21px" onclick="openForm(curSport,0,$('datePick').value||TODAY,17)">🎾 ĐẶT SÂN NGAY</button>
+      <p class="note" style="text-align:center;margin:8px 0 2px">Hoặc bấm vào ô <b style="color:#00695c">Trống</b> bên dưới. Không cần cài app.</p>
+    </div>
+    <label>📅 Ngày</label>
     <input type="date" id="datePick" onchange="renderSchedule()">
-    <label>Môn</label>
+    <label>🏅 Môn thể thao</label>
     <div class="chips" id="sportChips"></div>
     <div class="legend">
-      <span><i style="background:#e9f7f2"></i>Trống — bấm để đặt</span>
-      <span><i style="background:#ffe3e3"></i>Đã đặt</span>
-      <span><i style="background:#fff1cf"></i>CLB cố định</span>
-      <span><i style="background:#e7e1fb"></i>Chờ duyệt</span>
+      <span><i style="background:#d9f2e4"></i>Trống — bấm để đặt</span>
+      <span><i style="background:#ffcdd2"></i>Đã đặt</span>
+      <span><i style="background:#ffe082"></i>CLB cố định</span>
+      <span><i style="background:#d1c4e9"></i>Chờ duyệt</span>
     </div>
     <div class="gridwrap"><table class="grid" id="grid"></table></div>
     <p class="note" style="margin-top:10px">Số sân từng môn là cấu hình mẫu, sửa được ở bản thật. Khung giờ 05:00–21:00.</p>
@@ -113,32 +135,69 @@ body.guest nav.tabs button.on{color:var(--guest)}
 
   <!-- Danh sách đặt sân -->
   <section id="view-bookings" class="hidden">
-    <h2 id="bookingsTitle">Đặt sân hôm nay</h2>
-    <input type="search" id="searchBox" placeholder="Tìm theo tên hoặc số điện thoại…" oninput="renderBookings()">
-    <div style="height:10px"></div>
+    <h2 id="bookingsTitle">Danh sách đặt sân</h2>
+    <input type="search" id="searchBox" placeholder="🔎 Tìm theo tên hoặc số điện thoại…" oninput="renderBookings()">
+    <div style="height:12px"></div>
     <div id="bookingList"></div>
   </section>
 
   <!-- CLB -->
   <section id="view-clb" class="hidden">
-    <h2>Câu lạc bộ cố định</h2>
+    <h2>👥 Câu lạc bộ cố định</h2>
     <div id="clbList"></div>
     <p class="note">Các buổi CLB tự hiện trên lịch sân đúng thứ và giờ. Bóng đá, Bóng bàn: mức thu theo thực tế.</p>
   </section>
 
-  <!-- Thu tiền -->
+  <!-- Tổng kết tiền thu -->
   <section id="view-money" class="hidden">
-    <h2>Thu tiền &amp; báo cáo</h2>
+    <h2>💰 Tổng kết tiền thu</h2>
+    <div class="period" id="periodBtns">
+      <button data-p="ca" onclick="setPeriod('ca')">Theo CA</button>
+      <button data-p="ngay" onclick="setPeriod('ngay')">Theo NGÀY</button>
+      <button data-p="tuan" onclick="setPeriod('tuan')">Theo TUẦN</button>
+      <button data-p="thang" onclick="setPeriod('thang')">Theo THÁNG</button>
+    </div>
+    <label>📅 Ngày mốc</label>
+    <input type="date" id="moneyDate" onchange="renderMoney()">
+    <div id="caPickWrap">
+      <label>🕐 Ca trực (cấu hình mẫu)</label>
+      <select id="caPick" onchange="renderMoney()">
+        <option value="sang">Ca sáng 05:00–13:00</option>
+        <option value="chieu">Ca chiều 13:00–17:00</option>
+        <option value="toi" selected>Ca tối 17:00–21:00</option>
+      </select>
+    </div>
+    <p class="note" id="periodLabel" style="font-weight:700;color:var(--ink)"></p>
     <div class="stats" id="stats"></div>
-    <button class="btn alt" onclick="exportCSV()">⬇️ Xuất CSV danh sách đặt sân</button>
-    <p class="note" style="margin-top:10px">Số liệu demo tính từ dữ liệu mẫu trên máy này.</p>
+    <h3>🛡️ Tiền thu theo từng anh bảo vệ</h3>
+    <div id="byGuard"></div>
+    <h3>🧾 Các khoản đã thu trong kỳ</h3>
+    <div id="txList"></div>
+    <button class="btn alt" onclick="exportCSV()">⬇️ Xuất CSV kỳ đang xem</button>
+    <p class="note" style="margin-top:10px">Số liệu demo tính từ dữ liệu mẫu trên máy này. Ca trực mẫu: sáng 05–13h, chiều 13–17h, tối 17–21h.</p>
+  </section>
+
+  <!-- Đăng ký cho khách: QR + alo -->
+  <section id="view-qr" class="hidden">
+    <h2>📱 Khách quét mã để đặt sân</h2>
+    <div class="card" style="text-align:center">
+      <div id="qrbox"><svg viewBox="0 0 37 37" width="230" height="230" role="img" aria-label="Mã QR đăng ký đặt sân"><rect width="100%" height="100%" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1z" fill="#14202e"/></svg></div>
+      <p class="note" style="margin:4px 0 10px">Khách dùng camera điện thoại quét mã — mở thẳng màn hình đặt sân, <b>không cần cài app</b>.</p>
+      <div class="linkbox" id="guestLink"></div>
+      <button class="btn" onclick="copyGuestLink()">📋 Sao chép link đăng ký</button>
+    </div>
+    <h3>📞 Hoặc alo trực tiếp</h3>
+    <a class="callbtn" href="tel:02342470170"><span>☎️ Phòng bảo vệ<small>Đăng ký, nộp tiền trực tiếp</small></span><span>02342.470.170</span></a>
+    <div id="guardCalls"></div>
+    <p class="note">Số điện thoại cá nhân của 5 anh bảo vệ sẽ cập nhật ở bản thật — demo chưa có số nên chưa bấm gọi được.</p>
   </section>
 
   <!-- Bảng giá -->
   <section id="view-price" class="hidden">
-    <h2>Bảng giá thuê lẻ (áp dụng từ 02/10/2026)</h2>
+    <h2>🏷️ Bảng giá thuê lẻ</h2>
+    <p class="note" style="margin-top:0">Áp dụng từ 02/10/2026</p>
     <div class="card" style="padding:4px 14px"><table class="price" id="priceTable"></table></div>
-    <h2>Giá thu CLB cố định / tháng</h2>
+    <h2>👥 Giá thu CLB cố định / tháng</h2>
     <div class="card" style="padding:4px 14px"><table class="price" id="clbPriceTable"></table></div>
     <div class="card note">Đăng ký, nộp tiền trực tiếp tại <b>phòng bảo vệ</b>.<br>Điện thoại: <b>02342.470.170</b></div>
     <a class="btn" href="tel:02342470170">📞 Gọi phòng bảo vệ</a>
@@ -152,16 +211,16 @@ body.guest nav.tabs button.on{color:var(--guest)}
 <div class="modal hidden" id="modal">
   <div class="sheet">
     <h2 id="formTitle">Đặt sân</h2>
-    <label>Môn</label><select id="fSport" onchange="syncCourts();calc()"></select>
-    <label>Sân</label><select id="fCourt" onchange="calc()"></select>
-    <label>Ngày</label><input type="date" id="fDate" onchange="calc()">
+    <label>🏅 Môn</label><select id="fSport" onchange="syncCourts();calc()"></select>
+    <label>🏟️ Sân</label><select id="fCourt" onchange="calc()"></select>
+    <label>📅 Ngày</label><input type="date" id="fDate" onchange="calc()">
     <div class="row2">
-      <div><label>Giờ bắt đầu</label><select id="fStart" onchange="calc()"></select></div>
-      <div><label>Giờ kết thúc</label><select id="fEnd" onchange="calc()"></select></div>
+      <div><label>🕐 Giờ bắt đầu</label><select id="fStart" onchange="calc()"></select></div>
+      <div><label>🕐 Giờ kết thúc</label><select id="fEnd" onchange="calc()"></select></div>
     </div>
-    <label>Họ tên người đặt</label><input id="fName" placeholder="VD: Nguyễn Văn A">
-    <label>Số điện thoại</label><input id="fPhone" inputmode="tel" placeholder="09xx xxx xxx">
-    <div id="paidRow"><label>Thu tiền</label>
+    <label>👤 Họ tên người đặt</label><input id="fName" placeholder="VD: Nguyễn Văn A">
+    <label>📞 Số điện thoại</label><input id="fPhone" inputmode="tel" placeholder="09xx xxx xxx">
+    <div id="paidRow"><label>💰 Thu tiền</label>
       <select id="fPaid"><option value="0">Chưa thu</option><option value="1">Đã thu</option></select></div>
     <div class="totalbox" id="totalBox"></div>
     <button class="btn" id="submitBtn" onclick="submitBooking()">Xác nhận đặt sân</button>
@@ -172,35 +231,35 @@ body.guest nav.tabs button.on{color:var(--guest)}
 
 <script>
 const SPORTS=[
- {id:'caulong',name:'Cầu lông',icon:'🏸',courts:['Sân 1','Sân 2','Sân 3','Sân 4'],before:30000,after:40000},
- {id:'pickle',name:'Pickleball',icon:'🎾',courts:['Sân 1','Sân 2'],before:80000,after:100000},
- {id:'bongchuyen',name:'Bóng chuyền',icon:'🏐',courts:['Sân 1','Sân 2'],before:30000,after:50000},
- {id:'bongda',name:'Bóng đá',icon:'⚽',courts:['Sân 1'],before:80000,after:150000},
- {id:'bongban',name:'Bóng bàn',icon:'🏓',courts:['Bàn 1','Bàn 2','Bàn 3','Bàn 4'],before:20000,after:30000},
+ {id:'caulong',name:'Cầu lông',icon:'🏸',color:'#2e7d32',courts:['Sân 1','Sân 2','Sân 3','Sân 4'],before:30000,after:40000},
+ {id:'pickle',name:'Pickleball',icon:'🎾',color:'#6a1b9a',courts:['Sân 1','Sân 2'],before:80000,after:100000},
+ {id:'bongchuyen',name:'Bóng chuyền',icon:'🏐',color:'#1565c0',courts:['Sân 1','Sân 2'],before:30000,after:50000},
+ {id:'bongda',name:'Bóng đá',icon:'⚽',color:'#c62828',courts:['Sân 1'],before:80000,after:150000},
+ {id:'bongban',name:'Bóng bàn',icon:'🏓',color:'#e65100',courts:['Bàn 1','Bàn 2','Bàn 3','Bàn 4'],before:20000,after:30000},
 ];
 const CLUBS=[
  {sport:'caulong',name:'CLB Cầu lông',fee:600000,days:[2,4,6],dayText:'Thứ 3 - 5 - 7',start:19,end:21,contact:'Cô Tống Thảo',courts:[0]},
  {sport:'pickle',name:'CLB Pickleball',fee:1200000,days:[2,4],dayText:'Thứ 3 - 5 (2 sân)',start:17,end:19,contact:'Cô Ngọc Anh',courts:[0,1]},
  {sport:'bongchuyen',name:'CLB Bóng chuyền',fee:1000000,days:[1,2,3,4,5,6],dayText:'Thứ 2 - 3 - 4 - 5 - 6 - 7',start:17,end:19,contact:'Thầy Anh Quý',courts:[0]},
 ];
-const TODAY='2026-12-25';
-let role=null, curSport='caulong', curTab='schedule';
-const seed=[
- {id:1,sport:'caulong',court:0,date:TODAY,start:17,end:19,name:'Nhóm anh Tuấn (mẫu)',phone:'0900000001',paid:1,status:'ok'},
- {id:2,sport:'caulong',court:1,date:TODAY,start:19,end:21,name:'Chị Lan (mẫu)',phone:'0900000002',paid:0,status:'ok'},
- {id:3,sport:'pickle',court:0,date:TODAY,start:16,end:18,name:'Anh Hùng (mẫu)',phone:'0900000003',paid:1,status:'ok'},
- {id:4,sport:'bongda',court:0,date:TODAY,start:17,end:19,name:'Đội K57 QTKD (mẫu)',phone:'0900000004',paid:0,status:'ok'},
- {id:5,sport:'bongban',court:2,date:TODAY,start:15,end:17,name:'Thầy Minh (mẫu)',phone:'0900000005',paid:1,status:'ok'},
- {id:6,sport:'caulong',court:2,date:TODAY,start:18,end:20,name:'Bạn Vy (mẫu)',phone:'0900000006',paid:0,status:'pending'},
- {id:7,sport:'bongchuyen',court:1,date:'2026-12-24',start:17,end:19,name:'CLB khách (mẫu)',phone:'0900000007',paid:1,status:'ok'},
- {id:8,sport:'pickle',court:1,date:'2026-12-20',start:17,end:19,name:'Anh Sơn (mẫu)',phone:'0900000008',paid:1,status:'ok'},
+const GUARDS=[
+ {id:'ngoc',name:'Anh Ngọc',email:'ngoc@hce.edu.vn'},
+ {id:'hai',name:'Anh Hải',email:'hai@hce.edu.vn'},
+ {id:'thang',name:'Anh Thắng',email:'thang@hce.edu.vn'},
+ {id:'tam',name:'Anh Tâm',email:'tam@hce.edu.vn'},
+ {id:'tuan',name:'Anh Tuấn',email:'tuan@hce.edu.vn'},
 ];
-let bookings;
-try{bookings=JSON.parse(localStorage.getItem('san-demo-bookings'))||seed}catch(e){bookings=seed}
-function save(){try{localStorage.setItem('san-demo-bookings',JSON.stringify(bookings))}catch(e){}}
+const SHIFTS={sang:{name:'Ca sáng',from:5,to:13},chieu:{name:'Ca chiều',from:13,to:17},toi:{name:'Ca tối',from:17,to:21}};
+const TODAY='2026-12-26';
+const GUEST_URL='https://fquang-maker.github.io/app-quan-ly-san-the-thao/#khach';
+let role=null, curSport='caulong', curTab='schedule', period='ca';
+let curGuard=null;
+try{curGuard=localStorage.getItem('san-demo-v2-guard')}catch(e){}
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 const sport=id=>SPORTS.find(s=>s.id===id);
+const guard=id=>GUARDS.find(g=>g.id===id);
+const dmy=d=>d.split('-').reverse().join('/');
 function price(sportId,start,end){
   const s=sport(sportId);let total=0,parts=[];
   const b=Math.max(0,Math.min(end,17)-start), a=Math.max(0,end-Math.max(start,17));
@@ -212,6 +271,47 @@ function dow(dateStr){return new Date(dateStr+'T00:00:00').getDay()}
 function clubAt(sportId,court,dateStr,hour){
   return CLUBS.find(c=>c.sport===sportId&&c.courts.includes(court)&&c.days.includes(dow(dateStr))&&hour>=c.start&&hour<c.end);
 }
+function shiftOf(hour){return hour<13?'sang':(hour<17?'chieu':'toi')}
+
+/* ---------- Dữ liệu mẫu trải khắp tháng 12/2026 ---------- */
+function makeSeed(){
+  const names=['Nhóm anh Tuấn','Chị Lan','Anh Hùng','Đội K57 QTKD','Thầy Minh','Bạn Vy','Anh Sơn','Nhóm chị Hà','Anh Đức','CLB khách','Chị Mai','Anh Phong','Nhóm SV K58','Anh Long','Chị Thảo'];
+  const slots=[[6,8],[15,17],[16,18],[17,19],[18,20],[19,21],[17,18],[19,20]];
+  let seed=[],id=1,seedN=42;
+  const rnd=()=>{seedN=(seedN*1103515245+12345)%2147483648;return seedN/2147483648};
+  for(let d=1;d<=26;d++){
+    const date='2026-12-'+String(d).padStart(2,'0');
+    const n=2+Math.floor(rnd()*4);
+    for(let k=0;k<n;k++){
+      const s=SPORTS[Math.floor(rnd()*SPORTS.length)];
+      const court=Math.floor(rnd()*s.courts.length);
+      const sl=slots[Math.floor(rnd()*slots.length)];
+      let bad=false;
+      for(let h=sl[0];h<sl[1];h++)if(clubAt(s.id,court,date,h))bad=true;
+      if(seed.some(b=>b.sport===s.id&&b.court===court&&b.date===date&&sl[0]<b.end&&sl[1]>b.start))bad=true;
+      if(bad)continue;
+      const paid=d<26?1:(rnd()<0.6?1:0);
+      seed.push({id:id++,sport:s.id,court,date,start:sl[0],end:sl[1],
+        name:names[Math.floor(rnd()*names.length)]+' (mẫu)',
+        phone:'09000000'+String(10+Math.floor(rnd()*89)),
+        paid,status:'ok',
+        collector:paid?GUARDS[(d+k)%5].id:null,
+        paidDate:paid?date:null});
+    }
+  }
+  seed.push({id:id++,sport:'caulong',court:2,date:TODAY,start:18,end:20,name:'Bạn Vy (mẫu)',phone:'0900000099',paid:0,status:'pending',collector:null,paidDate:null});
+  const clubPays=CLUBS.map((c,i)=>({id:'clb'+i,club:c.name,amount:c.fee,date:'2026-12-0'+(2+i*2),hour:17,collector:GUARDS[i%5].id}));
+  return {bookings:seed,clubPays};
+}
+let bookings,clubPays;
+try{
+  const saved=JSON.parse(localStorage.getItem('san-demo-v2'));
+  if(saved&&saved.bookings){bookings=saved.bookings;clubPays=saved.clubPays}
+  else{const s=makeSeed();bookings=s.bookings;clubPays=s.clubPays}
+}catch(e){const s=makeSeed();bookings=s.bookings;clubPays=s.clubPays}
+function save(){try{localStorage.setItem('san-demo-v2',JSON.stringify({bookings,clubPays}))}catch(e){}}
+save();
+
 function bookingAt(sportId,court,dateStr,hour){
   return bookings.find(b=>b.sport===sportId&&b.court===court&&b.date===dateStr&&hour>=b.start&&hour<b.end);
 }
@@ -220,34 +320,51 @@ function conflict(sportId,court,dateStr,start,end,ignoreId){
   const b=bookings.find(x=>x.id!==ignoreId&&x.sport===sportId&&x.court===court&&x.date===dateStr&&start<x.end&&end>x.start);
   return b?('Trùng với lượt đặt của '+b.name+' ('+b.start+'h–'+b.end+'h)'):null;
 }
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3400)}
+const VIEWS=['role','guard','schedule','bookings','clb','money','qr','price'];
+function showView(v){VIEWS.forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v))}
 function showRoles(){role=null;document.body.classList.remove('guest');
-  ['schedule','bookings','clb','money','price'].forEach(v=>$('view-'+v).classList.add('hidden'));
-  $('view-role').classList.remove('hidden');$('tabs').classList.add('hidden');$('switchRole').classList.add('hidden');
+  showView('role');$('tabs').classList.add('hidden');$('switchRole').classList.add('hidden');
   $('roleLine').textContent='Quản lý sân tập thể thao';}
-function enter(r){role=r;document.body.classList.toggle('guest',r==='guest');
-  $('view-role').classList.add('hidden');$('tabs').classList.remove('hidden');$('switchRole').classList.remove('hidden');
-  $('roleLine').textContent=r==='mgr'?'🛡️ Quản lý — phòng bảo vệ':'🎾 Khách đặt sân';
-  buildTabs();go('schedule');}
+function enter(r){
+  role=r;document.body.classList.toggle('guest',r==='guest');
+  $('switchRole').classList.remove('hidden');
+  if(r==='mgr'){renderGuards();showView('guard');$('tabs').classList.add('hidden');
+    $('roleLine').textContent='🛡️ Tổ bảo vệ — chọn anh trực ca';}
+  else{$('roleLine').textContent='🎾 Khách đặt sân — không cần cài app';
+    $('tabs').classList.remove('hidden');buildTabs();go('schedule');}
+}
+function renderGuards(){
+  $('guardList').innerHTML=GUARDS.map(g=>
+    `<button class="guardbtn ${g.id===curGuard?'on':''}" onclick="pickGuard('${g.id}')">🛡️ ${g.name}${g.id===curGuard?' ✔ đang trực':''}<small>${g.email} (email mẫu)</small></button>`).join('');
+}
+function pickGuard(id){curGuard=id;try{localStorage.setItem('san-demo-v2-guard',id)}catch(e){}renderGuards()}
+function confirmGuard(){
+  if(!curGuard)return toast('Chọn anh đang trực ca trước đã ạ');
+  $('roleLine').textContent='🛡️ '+guard(curGuard).name+' đang trực ca';
+  $('tabs').classList.remove('hidden');buildTabs();go('schedule');
+  toast('🛡️ '+guard(curGuard).name+' vào ca trực');
+}
 function buildTabs(){
-  const mgr=[['schedule','🗓️','Lịch sân'],['bookings','📋','Đặt sân'],['clb','👥','CLB'],['money','💰','Thu tiền'],['price','🏷️','Bảng giá']];
-  const gst=[['schedule','🗓️','Lịch trống'],['bookings','📋','Yêu cầu'],['price','🏷️','Bảng giá']];
+  const mgr=[['schedule','🗓️','Lịch sân'],['bookings','📋','Đặt sân'],['money','💰','Tổng kết'],['qr','📱','Mã QR'],['clb','👥','CLB'],['price','🏷️','Bảng giá']];
+  const gst=[['schedule','🎾','Đặt sân'],['qr','📞','Alo bảo vệ'],['price','🏷️','Bảng giá']];
   $('tabs').innerHTML=(role==='mgr'?mgr:gst).map(t=>
     `<button data-tab="${t[0]}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join('');
 }
-function go(tab){curTab=tab;
-  ['schedule','bookings','clb','money','price'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==tab));
+function go(tab){curTab=tab;showView(tab);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   if(tab==='schedule')renderSchedule();
   if(tab==='bookings')renderBookings();
   if(tab==='clb')renderClubs();
   if(tab==='money')renderMoney();
+  if(tab==='qr')renderQR();
   if(tab==='price')renderPrice();
   window.scrollTo(0,0);}
 function renderSchedule(){
+  $('guestHero').classList.toggle('hidden',role!=='guest');
   const date=$('datePick').value||TODAY;
   $('sportChips').innerHTML=SPORTS.map(s=>
-    `<button class="chip ${s.id===curSport?'on':''}" onclick="curSport='${s.id}';renderSchedule()">${s.icon} ${s.name}</button>`).join('');
+    `<button class="chip" style="${s.id===curSport?'background:'+s.color+';border-color:'+s.color+';color:#fff':''}" onclick="curSport='${s.id}';renderSchedule()">${s.icon} ${s.name}</button>`).join('');
   const s=sport(curSport);
   let html='<tr><th>Giờ</th>'+s.courts.map(c=>`<th>${c}</th>`).join('')+'</tr>';
   for(let h=5;h<21;h++){
@@ -257,7 +374,7 @@ function renderSchedule(){
       if(cl)html+=`<td class="slot clb">CLB</td>`;
       else if(bk&&bk.status==='pending')html+=`<td class="slot pending">Chờ duyệt</td>`;
       else if(bk)html+=`<td class="slot booked">${bk.name.split(' (')[0]}</td>`;
-      else html+=`<td class="slot free" onclick="openForm('${curSport}',${ci},'${date}',${h})">Trống</td>`;
+      else html+=`<td class="slot free" onclick="openForm('${curSport}',${ci},'${date}',${h})">✔ Trống</td>`;
     });
     html+='</tr>';
   }
@@ -270,8 +387,8 @@ function openForm(sportId,court,date,hour){
   const opts=[];for(let h=5;h<=21;h++)opts.push(`<option value="${h}">${h}:00</option>`);
   $('fStart').innerHTML=opts.join('');$('fEnd').innerHTML=opts.join('');
   $('fStart').value=hour;$('fEnd').value=Math.min(hour+2,21);
-  $('formTitle').textContent=role==='mgr'?'Đặt sân':'Gửi yêu cầu đặt sân';
-  $('submitBtn').textContent=role==='mgr'?'Xác nhận đặt sân':'Gửi yêu cầu (chờ duyệt)';
+  $('formTitle').textContent=role==='mgr'?'Đặt sân':'🎾 Đăng ký đặt sân';
+  $('submitBtn').textContent=role==='mgr'?'✔ Xác nhận đặt sân':'✔ Gửi đăng ký (chờ duyệt)';
   $('paidRow').classList.toggle('hidden',role!=='mgr');
   $('modal').classList.remove('hidden');calc();
 }
@@ -283,7 +400,7 @@ function calc(){
   const p=price($('fSport').value,start,end);
   const cf=conflict($('fSport').value,+$('fCourt').value,$('fDate').value,start,end);
   $('totalBox').innerHTML=p.parts.join('<br>')+`<br>Tổng tiền: <span class="big">${fmt(p.total)}</span>`+
-    (cf?`<br><span style="color:var(--bad);font-weight:700">⚠️ ${cf}</span>`:'');
+    (cf?`<br><span style="color:var(--bad);font-weight:800">⚠️ ${cf}</span>`:'');
 }
 function closeModal(){$('modal').classList.add('hidden')}
 function submitBooking(){
@@ -293,15 +410,18 @@ function submitBooking(){
   if(!name||!phone)return toast('Nhập họ tên và số điện thoại giúp em ạ');
   const cf=conflict($('fSport').value,+$('fCourt').value,$('fDate').value,start,end);
   if(cf)return toast('⚠️ '+cf+' — chọn giờ/sân khác nhé');
+  const paid=role==='mgr'?+$('fPaid').value:0;
   bookings.push({id:Date.now(),sport:$('fSport').value,court:+$('fCourt').value,date:$('fDate').value,
-    start,end,name,phone,paid:role==='mgr'?+$('fPaid').value:0,status:role==='mgr'?'ok':'pending'});
+    start,end,name,phone,paid,status:role==='mgr'?'ok':'pending',
+    collector:paid?curGuard:null,paidDate:paid?TODAY:null});
   save();closeModal();renderSchedule();
-  toast(role==='mgr'?'✅ Đã đặt sân thành công':'✅ Đã gửi yêu cầu, chờ phòng bảo vệ duyệt');
+  toast(role==='mgr'?'✅ Đã đặt sân thành công':'✅ Đã gửi đăng ký! Phòng bảo vệ sẽ duyệt, hoặc alo 02342.470.170');
 }
 function itemHTML(b){
   const s=sport(b.sport),p=price(b.sport,b.start,b.end);
   const tag=b.status==='pending'?'<span class="tag wait">Chờ duyệt</span>'
     :(b.paid?'<span class="tag paid">Đã thu</span>':'<span class="tag unpaid">Chưa thu</span>');
+  const who=b.paid&&b.collector?`<br>💰 ${guard(b.collector).name} đã thu`:'';
   let btns='';
   if(role==='mgr'){
     if(b.status==='pending')btns+=`<button class="btn small" onclick="approve(${b.id})">✔ Duyệt</button>`;
@@ -309,21 +429,20 @@ function itemHTML(b){
     btns+=`<button class="btn small danger" onclick="cancelB(${b.id})">Hủy đặt</button>`;
   }
   return `<div class="item"><b>${s.icon} ${s.name} — ${s.courts[b.court]}</b>${tag}
-    <div class="sub">🗓️ ${b.date.split('-').reverse().join('/')} · ${b.start}:00–${b.end}:00 · <span class="money">${fmt(p.total)}</span><br>
-    👤 ${b.name} · 📞 ${b.phone}</div>${btns}</div>`;
+    <div class="sub">🗓️ ${dmy(b.date)} · ${b.start}:00–${b.end}:00 · <span class="money">${fmt(p.total)}</span><br>
+    👤 ${b.name} · 📞 ${b.phone}${who}</div>${btns}</div>`;
 }
 function renderBookings(){
   const q=($('searchBox').value||'').toLowerCase();
-  let list=[...bookings].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-  if(role==='guest'){$('bookingsTitle').textContent='Yêu cầu đặt sân (demo)';
-    list=list.filter(b=>b.status==='pending');}
-  else $('bookingsTitle').textContent='Danh sách đặt sân';
+  let list=[...bookings].sort((a,b)=>(b.date+String(b.start).padStart(2,'0')).localeCompare(a.date+String(a.start).padStart(2,'0')));
+  $('bookingsTitle').textContent='📋 Danh sách đặt sân';
   if(q)list=list.filter(b=>b.name.toLowerCase().includes(q)||b.phone.includes(q));
-  $('bookingList').innerHTML=list.length?list.map(itemHTML).join('')
+  $('bookingList').innerHTML=list.length?list.slice(0,60).map(itemHTML).join('')
     :'<div class="empty">Chưa có lượt đặt nào khớp.</div>';
 }
-function approve(id){const b=bookings.find(x=>x.id===id);b.status='ok';save();renderBookings();toast('✅ Đã duyệt yêu cầu')}
-function markPaid(id){const b=bookings.find(x=>x.id===id);b.paid=1;save();renderBookings();toast('💰 Đã ghi nhận thu tiền')}
+function approve(id){const b=bookings.find(x=>x.id===id);b.status='ok';save();renderBookings();toast('✅ Đã duyệt đăng ký')}
+function markPaid(id){const b=bookings.find(x=>x.id===id);b.paid=1;b.collector=curGuard;b.paidDate=TODAY;save();renderBookings();
+  toast('💰 '+(curGuard?guard(curGuard).name:'')+' đã thu '+fmt(price(b.sport,b.start,b.end).total))}
 function cancelB(id){bookings=bookings.filter(x=>x.id!==id);save();renderBookings();toast('Đã hủy lượt đặt')}
 function renderClubs(){
   $('clbList').innerHTML=CLUBS.map(c=>{const s=sport(c.sport);return `
@@ -332,19 +451,91 @@ function renderClubs(){
    +`<div class="item"><b>⚽ Bóng đá · 🏓 Bóng bàn</b><span class="tag clbtag">Theo thực tế</span>
      <div class="sub">Mức thu CLB thỏa thuận theo thực tế, đăng ký tại phòng bảo vệ.</div></div>`;
 }
+/* ---------- Tổng kết ca / ngày / tuần / tháng ---------- */
+function transactions(){
+  const tx=[];
+  bookings.filter(b=>b.status==='ok'&&b.paid).forEach(b=>{
+    const s=sport(b.sport);
+    tx.push({date:b.paidDate||b.date,hour:b.start,amount:price(b.sport,b.start,b.end).total,
+      type:'Thuê lẻ',collector:b.collector,
+      label:s.icon+' '+s.name+' '+s.courts[b.court]+' '+b.start+'h–'+b.end+'h · '+b.name});
+  });
+  clubPays.forEach(c=>tx.push({date:c.date,hour:c.hour,amount:c.amount,type:'CLB',
+    collector:c.collector,label:'👥 '+c.club+' (thu tháng)'}));
+  return tx.sort((a,b)=>(a.date+String(a.hour).padStart(2,'0')).localeCompare(b.date+String(b.hour).padStart(2,'0')));
+}
+function periodRange(){
+  const anchor=$('moneyDate').value||TODAY;
+  const d=new Date(anchor+'T00:00:00');
+  const iso=x=>x.toISOString().slice(0,10);
+  if(period==='ca'||period==='ngay')return{from:anchor,to:anchor,
+    label:period==='ca'?SHIFTS[$('caPick').value].name+' '+SHIFTS[$('caPick').value].from+'h–'+SHIFTS[$('caPick').value].to+'h, ngày '+dmy(anchor):'Ngày '+dmy(anchor)};
+  if(period==='tuan'){
+    const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);
+    const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+    return{from:iso(mon),to:iso(sun),label:'Tuần '+dmy(iso(mon))+' – '+dmy(iso(sun))};
+  }
+  const from=anchor.slice(0,8)+'01';
+  const last=new Date(d.getFullYear(),d.getMonth()+1,0);
+  return{from,to:iso(last),label:'Tháng '+(d.getMonth()+1)+'/'+d.getFullYear()};
+}
+function periodTx(){
+  const r=periodRange();
+  let tx=transactions().filter(t=>t.date>=r.from&&t.date<=r.to);
+  if(period==='ca')tx=tx.filter(t=>shiftOf(t.hour)===$('caPick').value);
+  return{tx,range:r};
+}
+function setPeriod(p){period=p;renderMoney()}
 function renderMoney(){
-  const ok=bookings.filter(b=>b.status==='ok');
-  const sum=list=>list.reduce((t,b)=>t+price(b.sport,b.start,b.end).total,0);
-  const today=ok.filter(b=>b.date===TODAY), month=ok.filter(b=>b.date.startsWith('2026-12'));
-  const paidToday=sum(today.filter(b=>b.paid)), unpaid=sum(ok.filter(b=>!b.paid));
-  const clbMonth=CLUBS.reduce((t,c)=>t+c.fee,0);
+  document.querySelectorAll('#periodBtns button').forEach(b=>b.classList.toggle('on',b.dataset.p===period));
+  $('caPickWrap').classList.toggle('hidden',period!=='ca');
+  const{tx,range}=periodTx();
+  $('periodLabel').textContent='📊 '+range.label;
+  const total=tx.reduce((t,x)=>t+x.amount,0);
+  const le=tx.filter(x=>x.type==='Thuê lẻ').reduce((t,x)=>t+x.amount,0);
+  const clb=tx.filter(x=>x.type==='CLB').reduce((t,x)=>t+x.amount,0);
+  const unpaid=bookings.filter(b=>b.status==='ok'&&!b.paid)
+    .reduce((t,b)=>t+price(b.sport,b.start,b.end).total,0);
   $('stats').innerHTML=`
-   <div class="stat"><div class="n">${fmt(paidToday)}</div><div class="t">Đã thu hôm nay (${TODAY.split('-').reverse().join('/')})</div></div>
-   <div class="stat"><div class="n">${today.length} lượt</div><div class="t">Đặt sân hôm nay</div></div>
-   <div class="stat"><div class="n">${fmt(sum(month))}</div><div class="t">Thuê lẻ tháng 12/2026 (${month.length} lượt)</div></div>
-   <div class="stat"><div class="n">${fmt(clbMonth)}</div><div class="t">CLB cố định / tháng (3 CLB)</div></div>
-   <div class="stat"><div class="n">${fmt(unpaid)}</div><div class="t">Chưa thu (thuê lẻ)</div></div>
-   <div class="stat"><div class="n">${bookings.filter(b=>b.status==='pending').length}</div><div class="t">Yêu cầu chờ duyệt</div></div>`;
+   <div class="stat wide"><div class="n">${fmt(total)}</div><div class="t">TỔNG ĐÃ THU trong kỳ (${tx.length} khoản)</div></div>
+   <div class="stat"><div class="n">${fmt(le)}</div><div class="t">Thuê lẻ</div></div>
+   <div class="stat"><div class="n">${fmt(clb)}</div><div class="t">CLB cố định</div></div>
+   <div class="stat"><div class="n">${fmt(unpaid)}</div><div class="t">Chưa thu (toàn bộ thuê lẻ)</div></div>
+   <div class="stat"><div class="n">${bookings.filter(b=>b.status==='pending').length}</div><div class="t">Đăng ký chờ duyệt</div></div>`;
+  $('byGuard').innerHTML=GUARDS.map(g=>{
+    const mine=tx.filter(t=>t.collector===g.id);
+    const sum=mine.reduce((t,x)=>t+x.amount,0);
+    return `<div class="item"><b>🛡️ ${g.name}</b>${g.id===curGuard?'<span class="tag paid">đang trực</span>':''}
+      <div class="sub">${mine.length} khoản · <span class="money" style="font-size:19px;color:var(--ink)">${fmt(sum)}</span></div></div>`;
+  }).join('');
+  $('txList').innerHTML=tx.length?tx.map(t=>`
+    <div class="item"><b>${t.label}</b><span class="tag ${t.type==='CLB'?'clbtag':'paid'}">${t.type}</span>
+    <div class="sub">🗓️ ${dmy(t.date)} · ${SHIFTS[shiftOf(t.hour)].name} · <span class="money">${fmt(t.amount)}</span>
+    ${t.collector?' · 💰 '+guard(t.collector).name+' thu':''}</div></div>`).join('')
+    :'<div class="empty">Kỳ này chưa có khoản thu nào.</div>';
+}
+function exportCSV(){
+  const{tx,range}=periodTx();
+  const rows=[['Kỳ tổng kết',range.label],[],['Ngày','Ca','Nội dung','Loại','Người thu','Số tiền (đ)']];
+  tx.forEach(t=>rows.push([dmy(t.date),SHIFTS[shiftOf(t.hour)].name,t.label,t.type,
+    t.collector?guard(t.collector).name:'',t.amount]));
+  rows.push([],['','','','TỔNG','',tx.reduce((s,x)=>s+x.amount,0)]);
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='tong-ket-tien-thu-'+period+'-'+range.from+'.csv';a.click();URL.revokeObjectURL(a.href);
+  toast('⬇️ Đã xuất CSV kỳ đang xem');
+}
+/* ---------- QR + alo ---------- */
+function renderQR(){
+  $('guestLink').textContent=GUEST_URL;
+  $('guardCalls').innerHTML=GUARDS.map(g=>
+    `<button class="callbtn" onclick="toast('📞 Số của ${g.name} sẽ cập nhật ở bản thật ạ')"><span>📞 Alo ${g.name}<small>${g.email} (mẫu) · số ĐT cập nhật sau</small></span><span>›</span></button>`).join('');
+}
+function copyGuestLink(){
+  const done=()=>toast('📋 Đã sao chép link đăng ký');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(GUEST_URL).then(done).catch(()=>toast(GUEST_URL));
+  else toast(GUEST_URL);
 }
 function renderPrice(){
   $('priceTable').innerHTML='<tr><th>Loại sân</th><th>Trước 17h</th><th>Sau 17h</th></tr>'+
@@ -353,19 +544,11 @@ function renderPrice(){
     CLUBS.map(c=>`<tr><td>${c.name}<br><span class="note">${c.contact}</span></td><td>${c.dayText}<br>${c.start}h–${c.end}h</td><td class="money">${fmt(c.fee)}</td></tr>`).join('')
     +'<tr><td>Bóng đá, Bóng bàn</td><td>—</td><td class="money">Theo thực tế</td></tr>';
 }
-function exportCSV(){
-  const rows=[['Ngày','Môn','Sân','Bắt đầu','Kết thúc','Người đặt','SĐT','Tiền (đ)','Trạng thái','Thu tiền']];
-  bookings.forEach(b=>{const s=sport(b.sport);
-    rows.push([b.date,s.name,s.courts[b.court],b.start+':00',b.end+':00',b.name,b.phone,
-      price(b.sport,b.start,b.end).total,b.status==='pending'?'Chờ duyệt':'Đã đặt',b.paid?'Đã thu':'Chưa thu'])});
-  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download='danh-sach-dat-san-demo.csv';a.click();URL.revokeObjectURL(a.href);
-  toast('⬇️ Đã xuất CSV');
-}
 $('datePick').value=TODAY;
+$('moneyDate').value=TODAY;
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+if(location.hash==='#khach')enter('guest');
+window.addEventListener('hashchange',()=>{if(location.hash==='#khach'&&role!=='guest')enter('guest')});
 </script>
 </body>
 </html>

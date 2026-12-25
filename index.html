@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản lý sân thể thao — ĐH Kinh tế Huế (Demo)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--mgr:#0b7a6e;--mgr2:#095f55;--guest:#6d4fc2;--guest2:#553aa0;--ink:#1c2430;--mut:#68738a;--line:#e3e8f2;--bg:#eef1f7;--ok:#0b7a6e;--warn:#d9820b;--bad:#d64545}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:#fff;position:relative;box-shadow:0 0 24px rgba(20,30,60,.12);display:flex;flex-direction:column}
+header{padding:14px 16px 10px;color:#fff;background:linear-gradient(135deg,var(--mgr),var(--mgr2))}
+body.guest header{background:linear-gradient(135deg,var(--guest),var(--guest2))}
+header h1{font-size:19px;margin:0;line-height:1.3}
+header p{margin:3px 0 0;font-size:12.5px;opacity:.92}
+.demo{display:inline-block;background:#ffd84d;color:#5b4300;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:99px;margin-top:7px}
+main{flex:1;padding:12px 14px 92px;overflow-x:hidden}
+.hidden{display:none!important}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.rolebtn{width:100%;text-align:left;border:0;border-radius:16px;padding:18px;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.rolebtn small{display:block;font-weight:400;font-size:13px;opacity:.93;margin-top:4px;line-height:1.45}
+.rolebtn.mgr{background:linear-gradient(135deg,var(--mgr),var(--mgr2))}
+.rolebtn.gst{background:linear-gradient(135deg,var(--guest),var(--guest2))}
+h2{font-size:16px;margin:4px 0 10px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--mgr);border-color:var(--mgr);color:#fff}
+body.guest .chip.on{background:var(--guest);border-color:var(--guest)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:6px 0 10px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.grid{border-collapse:collapse;width:100%;min-width:340px;font-size:12px}
+table.grid th,table.grid td{border:1px solid var(--line);padding:0;text-align:center}
+table.grid th{background:#f4f6fb;padding:7px 4px;font-size:12.5px}
+table.grid td.hour{width:52px;color:var(--mut);font-weight:600;padding:6px 2px;background:#fafbfe}
+td.slot{height:34px;cursor:pointer;font-size:11px;font-weight:600;padding:2px}
+td.slot.free{background:#e9f7f2;color:#0b7a6e}
+td.slot.booked{background:#ffe3e3;color:#a52b2b;cursor:default}
+td.slot.clb{background:#fff1cf;color:#8a5a00;cursor:default}
+td.slot.pending{background:#e7e1fb;color:#553aa0;cursor:default}
+td.slot.past{background:#f1f3f8;color:#aab3c5;cursor:default}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:var(--mgr);cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+body.guest .btn{background:var(--guest)}
+.btn.alt{background:#eef1f7;color:var(--ink)}
+.btn.small{display:inline-block;width:auto;padding:8px 13px;font-size:13.5px;margin:6px 6px 0 0;border-radius:9px}
+.btn.danger{background:var(--bad)} .btn.warnb{background:var(--warn)}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.item b{font-size:15px}.item .sub{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.5}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.tag.paid{background:#dff3ec;color:#0b7a6e}.tag.unpaid{background:#ffe9d2;color:#9a5a00}
+.tag.wait{background:#e7e1fb;color:#553aa0}.tag.clbtag{background:#fff1cf;color:#8a5a00}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .n{font-size:19px;font-weight:800}.stat .t{font-size:12.5px;color:var(--mut);margin-top:2px}
+table.price{width:100%;border-collapse:collapse;font-size:14px}
+table.price th,table.price td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left}
+table.price td:last-child,table.price th:last-child{text-align:right}
+.money{font-weight:700;white-space:nowrap}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 11px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}
+nav.tabs button .ic{display:block;font-size:19px;margin-bottom:2px}
+nav.tabs button.on{color:var(--mgr)}
+body.guest nav.tabs button.on{color:var(--guest)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c2430;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;z-index:50;max-width:88vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(15,20,35,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:430px;max-height:92dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px 26px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.totalbox{background:#f4f6fb;border-radius:11px;padding:11px 12px;margin-top:12px;font-size:14px;line-height:1.6}
+.totalbox .big{font-size:19px;font-weight:800}
+.switchrole{font-size:12.5px;color:#fff;background:rgba(255,255,255,.22);border:0;border-radius:99px;padding:5px 11px;cursor:pointer;font-weight:600;float:right;margin-top:2px}
+.empty{color:var(--mut);text-align:center;padding:20px 8px;font-size:14px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="phone">
+<header>
+  <button class="switchrole hidden" id="switchRole" onclick="showRoles()">Đổi vai trò</button>
+  <h1>🏟️ Khu Thể thao — ĐH Kinh tế Huế</h1>
+  <p id="roleLine">Quản lý sân tập thể thao</p>
+  <span class="demo">BẢN DEMO — DỮ LIỆU MẪU</span>
+</header>
+<main>
+  <!-- Chọn vai trò -->
+  <section id="view-role">
+    <h2 style="margin-top:8px">Bạn vào với vai trò nào?</h2>
+    <button class="rolebtn mgr" onclick="enter('mgr')">🛡️ Quản lý (phòng bảo vệ)
+      <small>Xem lịch sân, đặt sân, duyệt yêu cầu, thu tiền, báo cáo, CLB cố định</small></button>
+    <button class="rolebtn gst" onclick="enter('guest')">🎾 Khách đặt sân
+      <small>Xem lịch trống, gửi yêu cầu đặt sân, xem bảng giá, gọi phòng bảo vệ</small></button>
+    <div class="card note">Bản demo dùng dữ liệu mẫu dựa trên bảng giá thật của Khu Thể thao (áp dụng từ 02/10/2026). Thay đổi chỉ lưu trên máy này. Bản thật cần máy chủ để nhiều người cùng xem một lịch.</div>
+  </section>
+
+  <!-- Lịch sân -->
+  <section id="view-schedule" class="hidden">
+    <label>Ngày</label>
+    <input type="date" id="datePick" onchange="renderSchedule()">
+    <label>Môn</label>
+    <div class="chips" id="sportChips"></div>
+    <div class="legend">
+      <span><i style="background:#e9f7f2"></i>Trống — bấm để đặt</span>
+      <span><i style="background:#ffe3e3"></i>Đã đặt</span>
+      <span><i style="background:#fff1cf"></i>CLB cố định</span>
+      <span><i style="background:#e7e1fb"></i>Chờ duyệt</span>
+    </div>
+    <div class="gridwrap"><table class="grid" id="grid"></table></div>
+    <p class="note" style="margin-top:10px">Số sân từng môn là cấu hình mẫu, sửa được ở bản thật. Khung giờ 05:00–21:00.</p>
+  </section>
+
+  <!-- Danh sách đặt sân -->
+  <section id="view-bookings" class="hidden">
+    <h2 id="bookingsTitle">Đặt sân hôm nay</h2>
+    <input type="search" id="searchBox" placeholder="Tìm theo tên hoặc số điện thoại…" oninput="renderBookings()">
+    <div style="height:10px"></div>
+    <div id="bookingList"></div>
+  </section>
+
+  <!-- CLB -->
+  <section id="view-clb" class="hidden">
+    <h2>Câu lạc bộ cố định</h2>
+    <div id="clbList"></div>
+    <p class="note">Các buổi CLB tự hiện trên lịch sân đúng thứ và giờ. Bóng đá, Bóng bàn: mức thu theo thực tế.</p>
+  </section>
+
+  <!-- Thu tiền -->
+  <section id="view-money" class="hidden">
+    <h2>Thu tiền &amp; báo cáo</h2>
+    <div class="stats" id="stats"></div>
+    <button class="btn alt" onclick="exportCSV()">⬇️ Xuất CSV danh sách đặt sân</button>
+    <p class="note" style="margin-top:10px">Số liệu demo tính từ dữ liệu mẫu trên máy này.</p>
+  </section>
+
+  <!-- Bảng giá -->
+  <section id="view-price" class="hidden">
+    <h2>Bảng giá thuê lẻ (áp dụng từ 02/10/2026)</h2>
+    <div class="card" style="padding:4px 14px"><table class="price" id="priceTable"></table></div>
+    <h2>Giá thu CLB cố định / tháng</h2>
+    <div class="card" style="padding:4px 14px"><table class="price" id="clbPriceTable"></table></div>
+    <div class="card note">Đăng ký, nộp tiền trực tiếp tại <b>phòng bảo vệ</b>.<br>Điện thoại: <b>02342.470.170</b></div>
+    <a class="btn" href="tel:02342470170">📞 Gọi phòng bảo vệ</a>
+  </section>
+</main>
+
+<nav class="tabs hidden" id="tabs"></nav>
+</div>
+
+<!-- Form đặt sân -->
+<div class="modal hidden" id="modal">
+  <div class="sheet">
+    <h2 id="formTitle">Đặt sân</h2>
+    <label>Môn</label><select id="fSport" onchange="syncCourts();calc()"></select>
+    <label>Sân</label><select id="fCourt" onchange="calc()"></select>
+    <label>Ngày</label><input type="date" id="fDate" onchange="calc()">
+    <div class="row2">
+      <div><label>Giờ bắt đầu</label><select id="fStart" onchange="calc()"></select></div>
+      <div><label>Giờ kết thúc</label><select id="fEnd" onchange="calc()"></select></div>
+    </div>
+    <label>Họ tên người đặt</label><input id="fName" placeholder="VD: Nguyễn Văn A">
+    <label>Số điện thoại</label><input id="fPhone" inputmode="tel" placeholder="09xx xxx xxx">
+    <div id="paidRow"><label>Thu tiền</label>
+      <select id="fPaid"><option value="0">Chưa thu</option><option value="1">Đã thu</option></select></div>
+    <div class="totalbox" id="totalBox"></div>
+    <button class="btn" id="submitBtn" onclick="submitBooking()">Xác nhận đặt sân</button>
+    <button class="btn alt" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const SPORTS=[
+ {id:'caulong',name:'Cầu lông',icon:'🏸',courts:['Sân 1','Sân 2','Sân 3','Sân 4'],before:30000,after:40000},
+ {id:'pickle',name:'Pickleball',icon:'🎾',courts:['Sân 1','Sân 2'],before:80000,after:100000},
+ {id:'bongchuyen',name:'Bóng chuyền',icon:'🏐',courts:['Sân 1','Sân 2'],before:30000,after:50000},
+ {id:'bongda',name:'Bóng đá',icon:'⚽',courts:['Sân 1'],before:80000,after:150000},
+ {id:'bongban',name:'Bóng bàn',icon:'🏓',courts:['Bàn 1','Bàn 2','Bàn 3','Bàn 4'],before:20000,after:30000},
+];
+const CLUBS=[
+ {sport:'caulong',name:'CLB Cầu lông',fee:600000,days:[2,4,6],dayText:'Thứ 3 - 5 - 7',start:19,end:21,contact:'Cô Tống Thảo',courts:[0]},
+ {sport:'pickle',name:'CLB Pickleball',fee:1200000,days:[2,4],dayText:'Thứ 3 - 5 (2 sân)',start:17,end:19,contact:'Cô Ngọc Anh',courts:[0,1]},
+ {sport:'bongchuyen',name:'CLB Bóng chuyền',fee:1000000,days:[1,2,3,4,5,6],dayText:'Thứ 2 - 3 - 4 - 5 - 6 - 7',start:17,end:19,contact:'Thầy Anh Quý',courts:[0]},
+];
+const TODAY='2026-12-25';
+let role=null, curSport='caulong', curTab='schedule';
+const seed=[
+ {id:1,sport:'caulong',court:0,date:TODAY,start:17,end:19,name:'Nhóm anh Tuấn (mẫu)',phone:'0900000001',paid:1,status:'ok'},
+ {id:2,sport:'caulong',court:1,date:TODAY,start:19,end:21,name:'Chị Lan (mẫu)',phone:'0900000002',paid:0,status:'ok'},
+ {id:3,sport:'pickle',court:0,date:TODAY,start:16,end:18,name:'Anh Hùng (mẫu)',phone:'0900000003',paid:1,status:'ok'},
+ {id:4,sport:'bongda',court:0,date:TODAY,start:17,end:19,name:'Đội K57 QTKD (mẫu)',phone:'0900000004',paid:0,status:'ok'},
+ {id:5,sport:'bongban',court:2,date:TODAY,start:15,end:17,name:'Thầy Minh (mẫu)',phone:'0900000005',paid:1,status:'ok'},
+ {id:6,sport:'caulong',court:2,date:TODAY,start:18,end:20,name:'Bạn Vy (mẫu)',phone:'0900000006',paid:0,status:'pending'},
+ {id:7,sport:'bongchuyen',court:1,date:'2026-12-24',start:17,end:19,name:'CLB khách (mẫu)',phone:'0900000007',paid:1,status:'ok'},
+ {id:8,sport:'pickle',court:1,date:'2026-12-20',start:17,end:19,name:'Anh Sơn (mẫu)',phone:'0900000008',paid:1,status:'ok'},
+];
+let bookings;
+try{bookings=JSON.parse(localStorage.getItem('san-demo-bookings'))||seed}catch(e){bookings=seed}
+function save(){try{localStorage.setItem('san-demo-bookings',JSON.stringify(bookings))}catch(e){}}
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+const sport=id=>SPORTS.find(s=>s.id===id);
+function price(sportId,start,end){
+  const s=sport(sportId);let total=0,parts=[];
+  const b=Math.max(0,Math.min(end,17)-start), a=Math.max(0,end-Math.max(start,17));
+  if(b>0){total+=b*s.before;parts.push(b+' giờ trước 17h × '+fmt(s.before))}
+  if(a>0){total+=a*s.after;parts.push(a+' giờ sau 17h × '+fmt(s.after))}
+  return {total,parts};
+}
+function dow(dateStr){return new Date(dateStr+'T00:00:00').getDay()}
+function clubAt(sportId,court,dateStr,hour){
+  return CLUBS.find(c=>c.sport===sportId&&c.courts.includes(court)&&c.days.includes(dow(dateStr))&&hour>=c.start&&hour<c.end);
+}
+function bookingAt(sportId,court,dateStr,hour){
+  return bookings.find(b=>b.sport===sportId&&b.court===court&&b.date===dateStr&&hour>=b.start&&hour<b.end);
+}
+function conflict(sportId,court,dateStr,start,end,ignoreId){
+  for(let h=start;h<end;h++){ if(clubAt(sportId,court,dateStr,h)) return 'Trùng lịch CLB cố định'; }
+  const b=bookings.find(x=>x.id!==ignoreId&&x.sport===sportId&&x.court===court&&x.date===dateStr&&start<x.end&&end>x.start);
+  return b?('Trùng với lượt đặt của '+b.name+' ('+b.start+'h–'+b.end+'h)'):null;
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200)}
+function showRoles(){role=null;document.body.classList.remove('guest');
+  ['schedule','bookings','clb','money','price'].forEach(v=>$('view-'+v).classList.add('hidden'));
+  $('view-role').classList.remove('hidden');$('tabs').classList.add('hidden');$('switchRole').classList.add('hidden');
+  $('roleLine').textContent='Quản lý sân tập thể thao';}
+function enter(r){role=r;document.body.classList.toggle('guest',r==='guest');
+  $('view-role').classList.add('hidden');$('tabs').classList.remove('hidden');$('switchRole').classList.remove('hidden');
+  $('roleLine').textContent=r==='mgr'?'🛡️ Quản lý — phòng bảo vệ':'🎾 Khách đặt sân';
+  buildTabs();go('schedule');}
+function buildTabs(){
+  const mgr=[['schedule','🗓️','Lịch sân'],['bookings','📋','Đặt sân'],['clb','👥','CLB'],['money','💰','Thu tiền'],['price','🏷️','Bảng giá']];
+  const gst=[['schedule','🗓️','Lịch trống'],['bookings','📋','Yêu cầu'],['price','🏷️','Bảng giá']];
+  $('tabs').innerHTML=(role==='mgr'?mgr:gst).map(t=>
+    `<button data-tab="${t[0]}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join('');
+}
+function go(tab){curTab=tab;
+  ['schedule','bookings','clb','money','price'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==tab));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='schedule')renderSchedule();
+  if(tab==='bookings')renderBookings();
+  if(tab==='clb')renderClubs();
+  if(tab==='money')renderMoney();
+  if(tab==='price')renderPrice();
+  window.scrollTo(0,0);}
+function renderSchedule(){
+  const date=$('datePick').value||TODAY;
+  $('sportChips').innerHTML=SPORTS.map(s=>
+    `<button class="chip ${s.id===curSport?'on':''}" onclick="curSport='${s.id}';renderSchedule()">${s.icon} ${s.name}</button>`).join('');
+  const s=sport(curSport);
+  let html='<tr><th>Giờ</th>'+s.courts.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  for(let h=5;h<21;h++){
+    html+=`<tr><td class="hour">${h}:00</td>`;
+    s.courts.forEach((c,ci)=>{
+      const cl=clubAt(curSport,ci,date,h), bk=bookingAt(curSport,ci,date,h);
+      if(cl)html+=`<td class="slot clb">CLB</td>`;
+      else if(bk&&bk.status==='pending')html+=`<td class="slot pending">Chờ duyệt</td>`;
+      else if(bk)html+=`<td class="slot booked">${bk.name.split(' (')[0]}</td>`;
+      else html+=`<td class="slot free" onclick="openForm('${curSport}',${ci},'${date}',${h})">Trống</td>`;
+    });
+    html+='</tr>';
+  }
+  $('grid').innerHTML=html;
+}
+function openForm(sportId,court,date,hour){
+  $('fSport').innerHTML=SPORTS.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
+  $('fSport').value=sportId;syncCourts();$('fCourt').value=court;
+  $('fDate').value=date;
+  const opts=[];for(let h=5;h<=21;h++)opts.push(`<option value="${h}">${h}:00</option>`);
+  $('fStart').innerHTML=opts.join('');$('fEnd').innerHTML=opts.join('');
+  $('fStart').value=hour;$('fEnd').value=Math.min(hour+2,21);
+  $('formTitle').textContent=role==='mgr'?'Đặt sân':'Gửi yêu cầu đặt sân';
+  $('submitBtn').textContent=role==='mgr'?'Xác nhận đặt sân':'Gửi yêu cầu (chờ duyệt)';
+  $('paidRow').classList.toggle('hidden',role!=='mgr');
+  $('modal').classList.remove('hidden');calc();
+}
+function syncCourts(){const s=sport($('fSport').value);
+  $('fCourt').innerHTML=s.courts.map((c,i)=>`<option value="${i}">${c}</option>`).join('');}
+function calc(){
+  const start=+$('fStart').value,end=+$('fEnd').value;
+  if(end<=start){$('totalBox').innerHTML='⚠️ Giờ kết thúc phải sau giờ bắt đầu';return}
+  const p=price($('fSport').value,start,end);
+  const cf=conflict($('fSport').value,+$('fCourt').value,$('fDate').value,start,end);
+  $('totalBox').innerHTML=p.parts.join('<br>')+`<br>Tổng tiền: <span class="big">${fmt(p.total)}</span>`+
+    (cf?`<br><span style="color:var(--bad);font-weight:700">⚠️ ${cf}</span>`:'');
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function submitBooking(){
+  const start=+$('fStart').value,end=+$('fEnd').value;
+  const name=$('fName').value.trim(),phone=$('fPhone').value.trim();
+  if(end<=start)return toast('Giờ kết thúc phải sau giờ bắt đầu');
+  if(!name||!phone)return toast('Nhập họ tên và số điện thoại giúp em ạ');
+  const cf=conflict($('fSport').value,+$('fCourt').value,$('fDate').value,start,end);
+  if(cf)return toast('⚠️ '+cf+' — chọn giờ/sân khác nhé');
+  bookings.push({id:Date.now(),sport:$('fSport').value,court:+$('fCourt').value,date:$('fDate').value,
+    start,end,name,phone,paid:role==='mgr'?+$('fPaid').value:0,status:role==='mgr'?'ok':'pending'});
+  save();closeModal();renderSchedule();
+  toast(role==='mgr'?'✅ Đã đặt sân thành công':'✅ Đã gửi yêu cầu, chờ phòng bảo vệ duyệt');
+}
+function itemHTML(b){
+  const s=sport(b.sport),p=price(b.sport,b.start,b.end);
+  const tag=b.status==='pending'?'<span class="tag wait">Chờ duyệt</span>'
+    :(b.paid?'<span class="tag paid">Đã thu</span>':'<span class="tag unpaid">Chưa thu</span>');
+  let btns='';
+  if(role==='mgr'){
+    if(b.status==='pending')btns+=`<button class="btn small" onclick="approve(${b.id})">✔ Duyệt</button>`;
+    if(b.status==='ok'&&!b.paid)btns+=`<button class="btn small warnb" onclick="markPaid(${b.id})">💰 Đã thu tiền</button>`;
+    btns+=`<button class="btn small danger" onclick="cancelB(${b.id})">Hủy đặt</button>`;
+  }
+  return `<div class="item"><b>${s.icon} ${s.name} — ${s.courts[b.court]}</b>${tag}
+    <div class="sub">🗓️ ${b.date.split('-').reverse().join('/')} · ${b.start}:00–${b.end}:00 · <span class="money">${fmt(p.total)}</span><br>
+    👤 ${b.name} · 📞 ${b.phone}</div>${btns}</div>`;
+}
+function renderBookings(){
+  const q=($('searchBox').value||'').toLowerCase();
+  let list=[...bookings].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  if(role==='guest'){$('bookingsTitle').textContent='Yêu cầu đặt sân (demo)';
+    list=list.filter(b=>b.status==='pending');}
+  else $('bookingsTitle').textContent='Danh sách đặt sân';
+  if(q)list=list.filter(b=>b.name.toLowerCase().includes(q)||b.phone.includes(q));
+  $('bookingList').innerHTML=list.length?list.map(itemHTML).join('')
+    :'<div class="empty">Chưa có lượt đặt nào khớp.</div>';
+}
+function approve(id){const b=bookings.find(x=>x.id===id);b.status='ok';save();renderBookings();toast('✅ Đã duyệt yêu cầu')}
+function markPaid(id){const b=bookings.find(x=>x.id===id);b.paid=1;save();renderBookings();toast('💰 Đã ghi nhận thu tiền')}
+function cancelB(id){bookings=bookings.filter(x=>x.id!==id);save();renderBookings();toast('Đã hủy lượt đặt')}
+function renderClubs(){
+  $('clbList').innerHTML=CLUBS.map(c=>{const s=sport(c.sport);return `
+   <div class="item"><b>${s.icon} ${c.name}</b><span class="tag clbtag">${fmt(c.fee)}/tháng</span>
+   <div class="sub">🗓️ ${c.dayText} · ${c.start}h–${c.end}h<br>👤 Liên hệ: ${c.contact}</div></div>`}).join('')
+   +`<div class="item"><b>⚽ Bóng đá · 🏓 Bóng bàn</b><span class="tag clbtag">Theo thực tế</span>
+     <div class="sub">Mức thu CLB thỏa thuận theo thực tế, đăng ký tại phòng bảo vệ.</div></div>`;
+}
+function renderMoney(){
+  const ok=bookings.filter(b=>b.status==='ok');
+  const sum=list=>list.reduce((t,b)=>t+price(b.sport,b.start,b.end).total,0);
+  const today=ok.filter(b=>b.date===TODAY), month=ok.filter(b=>b.date.startsWith('2026-12'));
+  const paidToday=sum(today.filter(b=>b.paid)), unpaid=sum(ok.filter(b=>!b.paid));
+  const clbMonth=CLUBS.reduce((t,c)=>t+c.fee,0);
+  $('stats').innerHTML=`
+   <div class="stat"><div class="n">${fmt(paidToday)}</div><div class="t">Đã thu hôm nay (${TODAY.split('-').reverse().join('/')})</div></div>
+   <div class="stat"><div class="n">${today.length} lượt</div><div class="t">Đặt sân hôm nay</div></div>
+   <div class="stat"><div class="n">${fmt(sum(month))}</div><div class="t">Thuê lẻ tháng 12/2026 (${month.length} lượt)</div></div>
+   <div class="stat"><div class="n">${fmt(clbMonth)}</div><div class="t">CLB cố định / tháng (3 CLB)</div></div>
+   <div class="stat"><div class="n">${fmt(unpaid)}</div><div class="t">Chưa thu (thuê lẻ)</div></div>
+   <div class="stat"><div class="n">${bookings.filter(b=>b.status==='pending').length}</div><div class="t">Yêu cầu chờ duyệt</div></div>`;
+}
+function renderPrice(){
+  $('priceTable').innerHTML='<tr><th>Loại sân</th><th>Trước 17h</th><th>Sau 17h</th></tr>'+
+    SPORTS.map(s=>`<tr><td>${s.icon} ${s.name}</td><td class="money">${fmt(s.before)}/giờ</td><td class="money">${fmt(s.after)}/giờ</td></tr>`).join('');
+  $('clbPriceTable').innerHTML='<tr><th>CLB</th><th>Lịch</th><th>Mức thu</th></tr>'+
+    CLUBS.map(c=>`<tr><td>${c.name}<br><span class="note">${c.contact}</span></td><td>${c.dayText}<br>${c.start}h–${c.end}h</td><td class="money">${fmt(c.fee)}</td></tr>`).join('')
+    +'<tr><td>Bóng đá, Bóng bàn</td><td>—</td><td class="money">Theo thực tế</td></tr>';
+}
+function exportCSV(){
+  const rows=[['Ngày','Môn','Sân','Bắt đầu','Kết thúc','Người đặt','SĐT','Tiền (đ)','Trạng thái','Thu tiền']];
+  bookings.forEach(b=>{const s=sport(b.sport);
+    rows.push([b.date,s.name,s.courts[b.court],b.start+':00',b.end+':00',b.name,b.phone,
+      price(b.sport,b.start,b.end).total,b.status==='pending'?'Chờ duyệt':'Đã đặt',b.paid?'Đã thu':'Chưa thu'])});
+  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='danh-sach-dat-san-demo.csv';a.click();URL.revokeObjectURL(a.href);
+  toast('⬇️ Đã xuất CSV');
+}
+$('datePick').value=TODAY;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+</body>
+</html>
